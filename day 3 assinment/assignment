@@ -1,0 +1,80 @@
+set 3 - Hospital appointment booking
+
+1. Vision statement
+
+Develop user friendly application that allows patients to book, cancel and reschedule 
+appointments. The application must also give doctor availability and manage schedule efficiently.
+
+  Product owner - Defines requirements and business goals
+  Scrum master - Sprint planning, goals, review and removes obstacle
+  Developer - Develop the application according to the sprint
+  customer - client and users
+
+2. Epic and user stories
+
+  epic - appointment booking
+    us 1 : login/ register
+    us 2 : search doctors and see availability
+    us 3 : book appoitment
+    us 4 : give feedback about the application
+    us 5 : give review for doctor
+
+  epic - rescheduling and calcellation
+    us 6 : resechudiling appointment
+    us 7 : cancel the appointment
+    us 8 : view appointment history
+    us 9 : view cancellation history
+
+  epic - reminders
+    us 9 : recieve reminder notification for the appointment
+    us 10 : recieve booking confirmation notification 
+    us 11: cancellation notification.
+
+3. INVEST review
+ us 2 :  search doctors and see availability
+ rewrtitten : See available doctor list
+
+4. Acceptance criteria
+
+US 2 – Booking Appointment
+    
+Given the patient is logged in and a doctor has an available slot
+When the patient selects the slot and confirms the booking.
+Then the appointment should be saved and a confirmation notification should be sent.
+
+US 7 – Cancellation
+  
+Given the patient confirmed appointment 
+When the patient confirms the cancellation.
+Then the appointment should be cancelled and the slot should be open for others.
+
+4. planning poker round
+
+product owner explains the user story.
+developers discuss requirements and complexity, each developer selects a story-point card.
+everyone reveals their estimates.
+the team agrees on the final estimate after discussion.
+
+  Story Points: Measure effort, complexity, and uncertainty.
+  Hours: Measuring the actual time spent to complete a task.
+
+5. Publishing Jira
+
+create a new scrum project
+create the 3 epics.
+add all user stories
+assign story points
+create a scrum board.
+configure columns into to do, in progress and done.
+add team members and assign us.
+
+    definition of ready (dor):
+      requirements are clearly defined.
+      acceptance criteria and dependencies are identified.
+      story is estimated 
+
+    definition of done (dod):
+      coding and code review are completed.
+      testing is passed and acceptance criteria is satisfied.
+      no bugs remaining and product owner approves the output.
+  
