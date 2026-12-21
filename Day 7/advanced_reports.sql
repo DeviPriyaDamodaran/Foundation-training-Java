@@ -25,8 +25,7 @@ CREATE TABLE employees (
 );
 CREATE TABLE shipments (
     shipment_id INT PRIMARY KEY,
-    customer_id INT,
-    carrier_id INT,
+    customer_id INT, carrier_id INT,
     origin_hub INT,
     destination_hub INT,
     shipping_cost DECIMAL(10,2),
@@ -36,16 +35,13 @@ CREATE TABLE shipments (
 
     FOREIGN KEY (customer_id)
     REFERENCES customers(customer_id),
-
     FOREIGN KEY (carrier_id)
     REFERENCES carriers(carrier_id),
-
     FOREIGN KEY (origin_hub)
     REFERENCES hubs(hub_id),
 
     FOREIGN KEY (destination_hub)
-    REFERENCES hubs(hub_id)
-);
+    REFERENCES hubs(hub_id) );
 CREATE TABLE delivery_events (
     event_id INT PRIMARY KEY,
     shipment_id INT,
@@ -101,31 +97,22 @@ INSERT INTO delivery_events VALUES
 -- 1. 10 SQL BUSINESS QUESTIONS
 
 -- shipment delayed for three or more days
-SELECT
-    s.shipment_id,
-    c.carrier_name,
-    s.expected_delivery,
-    s.actual_delivery,
-    DATEDIFF(s.actual_delivery, s.expected_delivery)
+SELECT s.shipment_id, c.carrier_name, s.expected_delivery,
+    s.actual_delivery, DATEDIFF(s.actual_delivery, s.expected_delivery)
     AS delay_days
 FROM shipments s
-INNER JOIN carriers c
-ON s.carrier_id = c.carrier_id
+INNER JOIN carriers c ON s.carrier_id = c.carrier_id
 WHERE DATEDIFF(s.actual_delivery, s.expected_delivery) > 2;
 
 -- hubs with no shipments
-SELECT
-    h.hub_id,
-    h.hub_name
+SELECT h.hub_id, h.hub_name
 FROM hubs h
 LEFT JOIN shipments s
 ON h.hub_id = s.origin_hub
 WHERE s.shipment_id IS NULL;
 
 -- displaying all hubs and shipment count
-SELECT
-    h.hub_id,
-    h.hub_name,
+SELECT h.hub_id,h.hub_name,
     COUNT(s.shipment_id) AS total_inbound_shipments
 FROM shipments s
 RIGHT JOIN hubs h
@@ -133,21 +120,15 @@ ON s.destination_hub = h.hub_id
 GROUP BY h.hub_id, h.hub_name;
 
 -- displaying employees and supervisors
-SELECT
-    e.employee_id,
-    e.employee_name,
+SELECT e.employee_id,e.employee_name,
     s.employee_name AS supervisor_name
 FROM employees e
 LEFT JOIN employees s
 ON e.supervisor_id = s.employee_id;
 
 -- shipment details wit delivery
-SELECT
-    s.shipment_id,
-    c.carrier_name,
-    d.event_status,
-    d.event_date,
-    h.hub_name
+SELECT s.shipment_id,c.carrier_name,
+    d.event_status, d.event_date,h.hub_name
 FROM shipments s
 INNER JOIN carriers c
 ON s.carrier_id = c.carrier_id
@@ -157,8 +138,7 @@ INNER JOIN hubs h
 ON d.hub_id = h.hub_id;
 
 -- customers and total shipment count
-SELECT
-    c.customer_id,
+SELECT c.customer_id,
     c.customer_name,
     COUNT(s.shipment_id) AS total_shipments
 FROM customers c
@@ -167,11 +147,8 @@ ON c.customer_id = s.customer_id
 GROUP BY c.customer_id, c.customer_name;
 
 -- shipments with sent and destination hubs
-SELECT
-    s.shipment_id,
-    origin.hub_name AS origin_hub,
-    destination.hub_name AS destination_hub,
-    s.shipping_cost
+SELECT s.shipment_id,origin.hub_name AS origin_hub,
+    destination.hub_name AS destination_hub, s.shipping_cost
 FROM shipments s
 INNER JOIN hubs origin
 ON s.origin_hub = origin.hub_id
@@ -184,8 +161,7 @@ SELECT
     c.customer_name
 FROM customers c
 WHERE NOT EXISTS (
-    SELECT 1
-    FROM hubs h
+    SELECT 1 FROM hubs h
     WHERE NOT EXISTS (
         SELECT 1
         FROM shipments s
@@ -197,11 +173,8 @@ WHERE NOT EXISTS (
 -- 3. two subqueries as joins
 
 -- customer who shipped from every hub
-SELECT
-    c.customer_id,
-    c.customer_name
-FROM customers c
-INNER JOIN shipments s
+SELECT c.customer_id,c.customer_name
+FROM customers c INNER JOIN shipments s
 ON c.customer_id = s.customer_id
 GROUP BY c.customer_id, c.customer_name
 HAVING COUNT(DISTINCT s.destination_hub) =
@@ -209,22 +182,18 @@ HAVING COUNT(DISTINCT s.destination_hub) =
 
 -- finding cutomers who have placed order
 SELECT DISTINCT c.customer_name
-FROM customers c
-INNER JOIN shipments s
+FROM customers c INNER JOIN shipments s
 ON c.customer_id = s.customer_id;
 
 -- 4. nested subquery - 2nd higest shipping cost per hub
 SELECT
-    h.hub_id,
-    h.hub_name,
+    h.hub_id, h.hub_name,
     (
         SELECT MAX(s1.shipping_cost)
-        FROM shipments s1
-        WHERE s1.origin_hub = h.hub_id
+        FROM shipments s1 WHERE s1.origin_hub = h.hub_id
         AND s1.shipping_cost < (
             SELECT MAX(s2.shipping_cost)
-            FROM shipments s2
-            WHERE s2.origin_hub = h.hub_id
+            FROM shipments s2 WHERE s2.origin_hub = h.hub_id
         )
     ) AS second_highest_cost
 FROM hubs h;
